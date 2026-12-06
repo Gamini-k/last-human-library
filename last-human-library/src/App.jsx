@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
 import Welcome from './components/Welcome'
 import Home from './components/Home'
-import { CollectionsIndex, CollectionDetail } from './components/CollectionsPages'
+import { CollectionsIndex, CollectionDetail, ContactPage } from './components/CollectionsPages'
 
 export default function App() {
   const [view, setView] = useState('welcome')
@@ -23,6 +23,7 @@ export default function App() {
   }
   if (route === 'collections') return <CollectionsIndex />
   if (route.startsWith('collection/')) return <CollectionDetail key={route} slug={route.split('/')[1]} />
+  if (route === 'contact') return <ContactPage />
   return (
     <>
       <AnimatePresence mode="wait">

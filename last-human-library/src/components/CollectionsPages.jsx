@@ -3,6 +3,7 @@ import { motion } from 'framer-motion'
 import { collections } from '../data/collections'
 import { Logo, Arrow, Sparkle } from './Doodles'
 import { Btn } from './UI'
+import Footer from './Footer'
 
 const img = id => `https://images.unsplash.com/${id}?auto=format&fit=crop&w=1000&q=75`
 
@@ -63,6 +64,8 @@ export function CollectionDetail({ slug }) {
   const item = collections[index] || collections[0]
   const previous = collections[(index - 1 + collections.length) % collections.length]
   const next = collections[(index + 1) % collections.length]
+  const isLast = index === collections.length - 1
+  const nextLabel = isLast ? 'Team & Contact' : next.name
 
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: 'smooth' })
@@ -70,16 +73,17 @@ export function CollectionDetail({ slug }) {
 
   useEffect(() => {
     const handleKey = event => {
-      if (event.key === 'ArrowRight') window.location.hash = `collection/${next.slug}`
+      if (event.key === 'ArrowRight') isLast ? (window.location.hash = 'contact') : (window.location.hash = `collection/${next.slug}`)
       if (event.key === 'ArrowLeft') window.location.hash = `collection/${previous.slug}`
     }
     window.addEventListener('keydown', handleKey)
     return () => window.removeEventListener('keydown', handleKey)
-  }, [next.slug, previous.slug])
+  }, [next.slug, previous.slug, isLast])
 
   const goTo = target => {
     window.location.hash = `collection/${target}`
   }
+  const goNext = () => isLast ? (window.location.hash = 'contact') : goTo(next.slug)
 
   return (
     <main className="min-h-screen bg-cream">
@@ -110,9 +114,36 @@ export function CollectionDetail({ slug }) {
         </div>
         <div className="mt-12 flex flex-col sm:flex-row justify-between gap-4">
           <Btn onClick={() => goTo(previous.slug)}>← {previous.name}</Btn>
-          <Btn onClick={() => goTo(next.slug)}>{next.name} →</Btn>
+          <Btn onClick={goNext}>{nextLabel} →</Btn>
         </div>
       </section>
+    </main>
+  )
+}
+
+export function ContactPage() {
+  useEffect(() => {
+    window.scrollTo({ top: 0, behavior: 'smooth' })
+  }, [])
+
+  return (
+    <main className="min-h-screen bg-cream">
+      <PageHeader title="Team & Contact" />
+      <section className="max-w-5xl mx-auto px-5 py-16 text-center">
+        <motion.p initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="font-hand text-3xl text-pink">
+          The people behind the library
+        </motion.p>
+        <motion.h1 initial={{ y: 30, opacity: 0 }} animate={{ y: 0, opacity: 1 }} className="font-head font-bold text-5xl sm:text-7xl mt-3">
+          Every story is kept together.
+        </motion.h1>
+        <motion.p initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.3 }} className="max-w-2xl mx-auto mt-5 text-lg">
+          Thank you for exploring the collections. Meet the team preserving humanity's memory and find our contact details below.
+        </motion.p>
+        <div className="mt-8">
+          <Btn onClick={() => { window.location.hash = 'collection/nature' }}>← Back to Nature</Btn>
+        </div>
+      </section>
+      <Footer />
     </main>
   )
 }
