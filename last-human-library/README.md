@@ -7,15 +7,15 @@ npm install
 npm run dev
 ```
 
-The GitHub Pages deployment builds the static site with:
+The Vercel deployment builds the static site with:
 
 ```sh
 node build-wasm.mjs
 ```
 
-The workflow publishes `dist/` on pushes to `main`. For this repository, the
-public website URL is `https://gamini-k.github.io/last-human-library/` after
-GitHub Pages is enabled with **GitHub Actions** as the deployment source.
+Import this repository into Vercel and set the project root directory to
+`last-human-library`. The included `vercel.json` configures the build and
+publishes `dist/`. Vercel will assign the public URL after deployment.
 
 Photos are Unsplash placeholders (hotlinked); replace them with local files in
 `public/` if the site needs to work offline.
